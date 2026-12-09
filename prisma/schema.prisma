@@ -1,0 +1,183 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String   @id @default(uuid())
+  penName          String   @unique
+  country          String
+  countryCode      String   // e.g. "IN", "US", "JP", "GB"
+  authType         String   // "GOOGLE" | "PHONE" | "GUEST" | "EMAIL"
+  authIdentifier   String?  // private hashed identifier, NEVER exposed publicly
+  passwordHash     String?  // securely hashed password for Paper Hearts accounts
+  email            String?  // private email for Paper Hearts accounts
+  credibilityScore Int      @default(100)
+  gratitudeCount   Int      @default(0)
+  isBanned         Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  notes                 Note[]
+  comments              Comment[]
+  heartsGiven           CommentHeart[]        @relation("HeartsGiven")
+  heartsReceived        CommentHeart[]        @relation("HeartsReceived")
+  gratitudeTransactions GratitudeTransaction[]
+  credibilityHistory    CredibilityHistory[]
+  reportsFiled          Report[]              @relation("ReportsFiled")
+  notifications         Notification[]
+  sessions              Session[]
+
+  @@index([penName])
+  @@index([authIdentifier])
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId])
+}
+
+model Note {
+  id                String   @id @default(uuid())
+  authorId          String
+  content           String
+  moodColor         String   @default("cream") // yellow, blue, pink, green, lavender, orange, cream
+  isRemoved         Boolean  @default(false)
+  moderationReason  String?
+  viewCount         Int      @default(0)
+  commentCount      Int      @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  author   User           @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  comments Comment[]
+  hearts   CommentHeart[]
+
+  @@index([authorId])
+  @@index([createdAt])
+  @@index([isRemoved])
+}
+
+model Comment {
+  id                String    @id @default(uuid())
+  noteId            String
+  authorId          String
+  content           String
+  isHeartedByAuthor Boolean   @default(false)
+  heartedAt         DateTime?
+  isRemoved         Boolean   @default(false)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  note   Note          @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  author User          @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  heart  CommentHeart?
+
+  // Strict constraint: A user can comment only once per note
+  @@unique([noteId, authorId])
+  @@index([noteId])
+  @@index([authorId])
+  @@index([isRemoved])
+}
+
+model CommentHeart {
+  id              String   @id @default(uuid())
+  commentId       String   @unique // Each comment can receive only ONE heart
+  noteId          String
+  noteAuthorId    String
+  commentAuthorId String
+  createdAt       DateTime @default(now())
+
+  comment       Comment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  note          Note    @relation(fields: [noteId], references: [id], onDelete: Cascade)
+  noteAuthor    User    @relation("HeartsGiven", fields: [noteAuthorId], references: [id], onDelete: Cascade)
+  commentAuthor User    @relation("HeartsReceived", fields: [commentAuthorId], references: [id], onDelete: Cascade)
+
+  @@index([noteId])
+  @@index([noteAuthorId])
+  @@index([commentAuthorId])
+}
+
+model GratitudeTransaction {
+  id          String   @id @default(uuid())
+  userId      String
+  commentId   String
+  noteId      String
+  noteSnippet String
+  points      Int      @default(1)
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model CredibilityHistory {
+  id        String   @id @default(uuid())
+  userId    String
+  change    Int      // +3, -20, etc.
+  reason    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Report {
+  id          String    @id @default(uuid())
+  reporterId  String
+  targetType  String    // "NOTE" | "COMMENT"
+  targetId    String
+  category    String    // "HARASSMENT" | "HATE_SPEECH" | "THREATS" | "BULLYING" | "EXPLICIT_ABUSE" | "SPAM" | "MISINFORMATION" | "OTHER"
+  details     String?
+  status      String    @default("PENDING") // "PENDING" | "REVIEWED_VALID" | "REVIEWED_DISMISSED"
+  createdAt   DateTime  @default(now())
+  reviewedAt  DateTime?
+
+  reporter User @relation("ReportsFiled", fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@index([targetId])
+  @@index([status])
+  @@index([reporterId])
+}
+
+model ModerationAction {
+  id          String   @id @default(uuid())
+  targetType  String   // "NOTE" | "COMMENT" | "USER"
+  targetId    String
+  actionType  String   // "REMOVE" | "RESTRICT" | "DISMISS"
+  reason      String
+  isAutomated Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([targetId])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  type      String   // "HEART_RECEIVED" | "MODERATION_UPDATE" | "REPORT_UPDATE"
+  title     String
+  message   String
+  data      String?  // JSON string
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([isRead])
+}

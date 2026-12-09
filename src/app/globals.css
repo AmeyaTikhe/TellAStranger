@@ -1,26 +1,170 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-jakarta), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-jakarta), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #F8F6F0;
+  --foreground: #2C2825;
+  --parchment: #F4F0E8;
+  --card-cream: #FDFBF7;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* Custom Sticky Note Colors & Depth */
+.note-yellow {
+  background-color: #ffd500;
+}
+
+.note-blue {
+  background-color: #3A00e7;
+}
+
+.note-pink {
+  background-color: #fa2a55;
+}
+
+.note-green {
+  background-color: #DCFCE7;
+}
+
+.note-lavender {
+  background-color: #fa008a;
+}
+
+.note-orange {
+  background-color: #fa4616;
+}
+
+.note-cream {
+  background-color: #FDFBF7;
+}
+
+/* Tactile sticky note shadows */
+.sticky-shadow {
+  box-shadow: 0 4px 14px -2px rgba(44, 40, 37, 0.08), 0 2px 5px -1px rgba(44, 40, 37, 0.04);
+}
+
+.sticky-shadow-hover:hover {
+  box-shadow: 0 12px 28px -4px rgba(44, 40, 37, 0.12), 0 4px 10px -2px rgba(44, 40, 37, 0.07);
+}
+
+/* Custom quiet scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8D2C6;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #BCB4A4;
+}
+
+/* ===================================================
+   PHYSICAL CARD HANDLING ANIMATIONS
+   =================================================== */
+
+/*
+  NEXT: Pick the top card UP, then place it DOWN behind the stack.
+  Phase 1 (0→42%): Lifts high up above the deck in front (z-index: 35)
+  Phase 2 (45→48%): Switches depth to behind the deck (z-index: 2)
+  Phase 3 (48→100%): Descends behind all stack layers, tucking seamlessly into the back
+*/
+@keyframes pickAndPlaceBehind {
+  0% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+    z-index: 35;
+  }
+  42% {
+    transform: translateY(-170px) scale(1.05) rotate(-3deg);
+    z-index: 35;
+  }
+  48% {
+    transform: translateY(-170px) scale(0.95) rotate(1deg);
+    z-index: 2;
+  }
+  100% {
+    transform: translateY(-16px) scale(0.92) rotate(2deg);
+    z-index: 2;
+  }
+}
+
+/*
+  PREV: Raise the back card UP from behind the stack, then place it in the front.
+  Phase 1 (0→42%): Starts behind the stack (z-index: 2) and raises up out from behind the cards
+  Phase 2 (45→48%): Switches depth to front of the deck (z-index: 40)
+  Phase 3 (48→100%): Descends from above and settles onto the front of the stack
+*/
+@keyframes pullFromBehind {
+  0% {
+    transform: translateY(-14px) scale(0.92) rotate(2deg);
+    z-index: 2;
+  }
+  42% {
+    transform: translateY(-170px) scale(1.05) rotate(-2deg);
+    z-index: 2;
+  }
+  48% {
+    transform: translateY(-170px) scale(1.05) rotate(-1deg);
+    z-index: 40;
+  }
+  100% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+    z-index: 40;
+  }
+}
+
+/* Subordinate card steps forward to become the new top note on Next */
+@keyframes stepCardForward {
+  0% {
+    transform: translateY(-8px) scale(0.96) rotate(-1.5deg);
+  }
+  100% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+}
+
+/* Current card steps back into the stack on Prev */
+@keyframes stepCardBackward {
+  0% {
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-8px) scale(0.96) rotate(-1.5deg);
+  }
+}
+
+.anim-pick-and-place-behind {
+  animation: pickAndPlaceBehind 550ms cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+.anim-pull-from-behind {
+  animation: pullFromBehind 550ms cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+.anim-step-forward {
+  animation: stepCardForward 550ms cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+.anim-step-backward {
+  animation: stepCardBackward 550ms cubic-bezier(0.35, 0, 0.25, 1) forwards;
 }

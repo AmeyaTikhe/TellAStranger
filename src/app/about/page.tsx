@@ -1,0 +1,108 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Navbar from "@/components/Navbar";
+import { SafeUser } from "@/lib/auth";
+import { Feather, Heart, Shield, Lock, EyeOff, Sparkles, ArrowLeft } from "lucide-react";
+import Link from "next/link";
+
+export default function AboutPage() {
+  const [user, setUser] = useState<SafeUser | null>(null);
+
+  useEffect(() => {
+    fetch("/api/auth/me")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.user) setUser(d.user);
+      });
+  }, []);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F8F6F0]">
+      <Navbar
+        user={user}
+        onOpenAuth={() => {}}
+        onLogout={() => {
+          fetch("/api/auth/logout", { method: "POST" });
+          setUser(null);
+        }}
+      />
+
+      <main className="grow max-w-3xl mx-auto px-4 sm:px-6 py-8 w-full">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500 hover:text-stone-800 transition mb-6"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" /> Back to Noticeboard
+        </Link>
+
+        {/* Philosophy Intro */}
+        <div className="space-y-4 mb-8">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/70 border border-amber-200/50 text-[11px] font-medium text-amber-900">
+            <Feather className="w-3 h-3 text-amber-800" />
+            <span>Product Philosophy</span>
+          </div>
+          <h1 className="font-serif text-3xl sm:text-4xl text-stone-900 font-normal leading-tight">
+            Violets and Blues
+          </h1>
+          <p className="font-serif text-stone-700 text-base sm:text-lg leading-relaxed italic">
+            &quot;A place you visit when you have something to say, but nobody specific to tell.&quot;
+          </p>
+        </div>
+
+        {/* Core Principles */}
+        <div className="bg-[#FAF8F5] border border-stone-200/90 rounded-2xl p-6 sm:p-8 sticky-shadow space-y-6 text-sm text-stone-700 leading-relaxed mb-8">
+          <div>
+            <h2 className="font-serif text-lg text-stone-900 font-medium mb-2 flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-amber-700" />
+              1. The One-Time Interaction
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-600">
+              The entire platform is built around one-time interactions. You can leave exactly one response to a note. There are no reply threads, no direct messages, and no endless debates. One stranger shares, another responds with kindness, and both move on.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-serif text-lg text-stone-900 font-medium mb-2 flex items-center gap-2">
+              <EyeOff className="w-4 h-4 text-amber-700" />
+              2. True Anonymity Without Abuse
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-600">
+              Your public identity is strictly limited to your self-chosen Pen Name and Country. Your email or phone number is never shown, sold, or exposed. At the same time, we enforce backend rate-limiting, atomic validation, and human moderation to ensure anonymity is never weaponized for cruelty.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-serif text-lg text-stone-900 font-medium mb-2 flex items-center gap-2">
+              <Heart className="w-4 h-4 text-rose-600" />
+              3. Appreciation Over Algorithms
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-600">
+              There are no public like counts or viral popularity contests. If an author appreciates your response, they place a quiet heart in your personal Gratitude Jar. Only you see your jar; it exists purely to remind you that your words made someone feel heard.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-serif text-lg text-stone-900 font-medium mb-2 flex items-center gap-2">
+              <Lock className="w-4 h-4 text-stone-700" />
+              4. Honest Privacy Disclosure
+            </h2>
+            <p className="text-xs sm:text-sm text-stone-600">
+              We do not make false claims about &quot;zero data storage.&quot; To authenticate you safely, prevent spam bots, and retain your gratitude jar, we store minimum necessary session tokens and hashed identifiers. We do not run invasive behavioral tracking, display ads, or sell data. You can delete your account and all associated data at any time from your settings page.
+            </p>
+          </div>
+        </div>
+
+        {/* Community Guidelines */}
+        <div className="bg-white/70 border border-stone-200 rounded-xl p-6 text-xs text-stone-600 space-y-3 leading-relaxed">
+          <h3 className="font-semibold text-stone-900 text-sm">Community Guidelines</h3>
+          <ul className="list-disc list-inside space-y-1.5 pl-1">
+            <li><strong>Embrace vulnerability:</strong> You are welcome to talk about loneliness, grief, heartbreak, quiet joys, and personal struggles.</li>
+            <li><strong>Zero tolerance for hate:</strong> Harassment, threats, bullying, hate speech, and spam will result in immediate removal.</li>
+            <li><strong>Respect the quiet:</strong> Treat every note as a handwritten letter found on a bench. Respond with the same gentleness you would hope to receive.</li>
+          </ul>
+        </div>
+      </main>
+    </div>
+  );
+}
