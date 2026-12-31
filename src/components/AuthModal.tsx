@@ -178,7 +178,7 @@ export default function AuthModal({
             <Sparkles className="w-5 h-5" />
           </div>
           <h2 className="text-xl font-serif font-medium text-stone-900">
-            Violets and Blues
+            Violets&amp;Blues
           </h2>
           <p className="text-xs text-stone-500 mt-1">
             A quiet space where your real identity stays completely private.
@@ -200,7 +200,7 @@ export default function AuthModal({
               className="w-full flex items-center justify-center gap-3 py-2.5 px-4 bg-stone-900 hover:bg-black text-white rounded-xl text-xs font-medium transition sticky-shadow cursor-pointer"
             >
               <KeyRound className="w-4 h-4 text-rose-300" />
-              Continue with Violets and Blues Account
+              Continue with Violets&amp;Blues Account
             </button>
 
             {/* Google OAuth (Industry standard) */}

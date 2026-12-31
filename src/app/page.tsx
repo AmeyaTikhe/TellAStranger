@@ -6,6 +6,7 @@ import StickyNote from "@/components/StickyNote";
 import NoteComposerModal from "@/components/NoteComposerModal";
 import AuthModal from "@/components/AuthModal";
 import CalmWaveParticles from "@/components/CalmWaveParticles";
+import { getMood } from "@/lib/moods";
 import { SafeUser } from "@/lib/auth";
 import { PenLine, RefreshCw, ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
@@ -140,13 +141,16 @@ export default function HomePage() {
   }
 
   const currentNote = notes[currentIndex];
+  const currentMood = currentNote ? getMood(currentNote.moodColor) : null;
   const nextNote1 = notes.length > 0 ? notes[(currentIndex + 1) % notes.length] : null;
   const nextNote2 = notes.length > 0 ? notes[(currentIndex + 2) % notes.length] : null;
   const prevNote = notes.length > 0 ? notes[(currentIndex - 1 + notes.length) % notes.length] : null;
 
   return (
     <div
-      style={{ backgroundColor: isNoteExpanded ? "#1f43b5" : "#529cff" }}
+      style={{
+        backgroundColor: isNoteExpanded && currentMood ? currentMood.expandedBg : "#529cff",
+      }}
       className="relative min-h-screen flex flex-col transition-colors duration-700 ease-in-out overflow-x-hidden"
     >
       {/* Calm ocean-inspired particle gradient wave animation at the bottom */}
@@ -328,12 +332,18 @@ export default function HomePage() {
 
       {/* Minimal Footer */}
       <footer className="relative z-10 py-6 text-center text-xs space-y-1">
-        <div className="flex items-center justify-center gap-4 text-xs font-medium text-white/90 drop-shadow-[0_1px_2px_rgba(15,40,120,0.22)]">
-          <Link href="/about" className="hover:text-white transition">About</Link>
+        <div
+          className={`flex items-center justify-center gap-4 text-xs font-medium transition-colors duration-500 ${
+            isNoteExpanded
+              ? "text-white/80"
+              : "text-[#1f43b5]/85"
+          }`}
+        >
+          <Link href="/about" className={isNoteExpanded ? "hover:text-white transition" : "hover:text-[#1f43b5] transition"}>About</Link>
           <span>•</span>
-          <Link href="/resources" className="hover:text-white transition">Get Help</Link>
+          <Link href="/resources" className={isNoteExpanded ? "hover:text-white transition" : "hover:text-[#1f43b5] transition"}>Get Help</Link>
           <span>•</span>
-          <Link href="/settings" className="hover:text-white transition">Account & Privacy</Link>
+          <Link href="/settings" className={isNoteExpanded ? "hover:text-white transition" : "hover:text-[#1f43b5] transition"}>Account & Privacy</Link>
         </div>
       </footer>
 

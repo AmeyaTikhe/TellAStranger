@@ -111,7 +111,7 @@ export default function ReportModal({
             <div className="bg-stone-100/80 border border-stone-200/80 rounded-lg p-3 text-xs text-stone-600 leading-relaxed flex items-start gap-2">
               <ShieldCheck className="w-4 h-4 text-stone-500 shrink-0 mt-0.5" />
               <span>
-                <strong>A gentle reminder:</strong> Please do not report someone simply for sharing sadness, grief, heartbreak, or loneliness. Violets and Blues is built for raw, honest human expression.
+                <strong>A gentle reminder:</strong> Please do not report someone simply for sharing sadness, grief, heartbreak, or loneliness. Violets&amp;Blues is built for raw, honest human expression.
               </span>
             </div>
 

@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Violets and Blues — A Quiet Corner of the World",
+  title: "Violets&Blues — A Quiet Corner of the World",
   description: "Anonymous, quiet digital space for one-time heartfelt notes and genuine human connection.",
 };
 

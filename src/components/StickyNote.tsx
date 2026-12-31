@@ -418,12 +418,13 @@ export default function StickyNote({
       {mounted && !isStackedBehind && isExpanded && cardBox && createPortal(
         <div
           style={{
+            backgroundColor: isOpenAnim ? mood.expandedOverlay : "transparent",
             transition: "background-color 380ms ease-out, backdrop-filter 380ms ease-out",
           }}
           className={`fixed inset-0 z-50 flex items-center justify-center ${
             isOpenAnim
-              ? "bg-[#1f43b5]/75 backdrop-blur-md"
-              : "bg-transparent backdrop-blur-none pointer-events-none"
+              ? "backdrop-blur-md"
+              : "backdrop-blur-none pointer-events-none"
           }`}
           onClick={handleCloseExpanded}
         >

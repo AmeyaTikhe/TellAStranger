@@ -5,6 +5,8 @@ export interface MoodConfig {
   emoji: string;
   textColor: string;
   ambientBg: string; // Subtle atmospheric background for the page
+  expandedBg: string; // Darkened matching background when note is expanded
+  expandedOverlay: string; // Translucent backdrop overlay matching expandedBg
 }
 
 export const MOODS: Record<string, MoodConfig> = {
@@ -15,6 +17,8 @@ export const MOODS: Record<string, MoodConfig> = {
     emoji: "😊",
     textColor: "#1f1d1a",
     ambientBg: "linear-gradient(180deg, #FDF9E7 0%, #F8F4DC 100%)",
+    expandedBg: "#c96d0c",
+    expandedOverlay: "rgba(201, 109, 12, 0.72)",
   },
   romantic: {
     id: "romantic",
@@ -23,6 +27,8 @@ export const MOODS: Record<string, MoodConfig> = {
     emoji: "💌",
     textColor: "#ffffff",
     ambientBg: "linear-gradient(180deg, #FDF0F2 0%, #FAEDEF 100%)",
+    expandedBg: "#9e1738",
+    expandedOverlay: "rgba(158, 23, 56, 0.72)",
   },
   cunty: {
     id: "cunty",
@@ -31,6 +37,8 @@ export const MOODS: Record<string, MoodConfig> = {
     emoji: "💅",
     textColor: "#ffffff",
     ambientBg: "linear-gradient(180deg, #FDEEF6 0%, #F8E5F0 100%)",
+    expandedBg: "#9c0e5e",
+    expandedOverlay: "rgba(156, 14, 94, 0.72)",
   },
   sad: {
     id: "sad",
@@ -39,6 +47,8 @@ export const MOODS: Record<string, MoodConfig> = {
     emoji: "🌧️",
     textColor: "#ffffff",
     ambientBg: "linear-gradient(180deg, #EFEFFC 0%, #E7E7F9 100%)",
+    expandedBg: "#24148a",
+    expandedOverlay: "rgba(36, 20, 138, 0.74)",
   },
   motivational: {
     id: "motivational",
@@ -47,6 +57,8 @@ export const MOODS: Record<string, MoodConfig> = {
     emoji: "🔥",
     textColor: "#ffffff",
     ambientBg: "linear-gradient(180deg, #FDF2ED 0%, #F9EBE3 100%)",
+    expandedBg: "#a82a0b",
+    expandedOverlay: "rgba(168, 42, 11, 0.72)",
   },
   cream: {
     id: "cream",
@@ -55,6 +67,8 @@ export const MOODS: Record<string, MoodConfig> = {
     emoji: "✨",
     textColor: "#2C2825",
     ambientBg: "linear-gradient(180deg, #F8F6F0 0%, #F4F0E8 100%)",
+    expandedBg: "#4f5d7a",
+    expandedOverlay: "rgba(79, 93, 122, 0.72)",
   },
 };
 
